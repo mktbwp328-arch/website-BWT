@@ -644,7 +644,7 @@
     if (/\.(mp4|webm|ogg)(\?|$)/i.test(u)) return { type: "file", src: u };
 
     let m = u.match(/(?:youtube\.com\/(?:watch\?[^#]*\bv=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
-    if (m) return { type: "iframe", src: `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0` };
+    if (m) return { type: "iframe", src: `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&vq=hd1080&hd=1` };
 
     m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     if (m) return { type: "iframe", src: `https://player.vimeo.com/video/${m[1]}?autoplay=1` };
@@ -669,8 +669,8 @@
       const c = S.company;
       if (box) box.innerHTML = v
         ? (v.type === "file"
-          ? `<video src="${esc(v.src)}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain"></video>`
-          : `<iframe src="${esc(v.src)}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="วิดีโอแนะนำบริษัท BW Training"></iframe>`)
+          ? `<video src="${esc(v.src)}" controls autoplay playsinline style="object-fit:contain"></video>`
+          : `<iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="วิดีโอแนะนำบริษัท BW Training"></iframe>`)
         // ยังไม่ได้ใส่ลิงก์วิดีโอ — แสดงข้อความสำหรับผู้เข้าชม ไม่ใช่คำสั่งสำหรับผู้ดูแลเว็บ
         : `<div style="padding:8px">
              <h3 style="color:#fff;margin-bottom:10px">วิดีโอแนะนำบริษัท</h3>
@@ -680,6 +680,8 @@
                <a class="btn btn-ghost" href="tel:${esc(c.phones[0].replace(/-/g, ""))}">📞 ${esc(c.phones[0])}</a>
              </div>
            </div>`;
+      // บอกขนาดจุดจริงของจอให้ CSS ใช้ขยายตัวเล่นก่อนย่อกลับ ภาพจะได้ไม่เบลอ
+      m.style.setProperty("--vdpr", String(Math.min(Math.max(window.devicePixelRatio || 1, 1), 2)));
       m.classList.add("on");
     };
     const close = () => {

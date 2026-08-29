@@ -873,13 +873,26 @@ body.ed-on .port:hover img{transform:none}
 /* กล่องชั้นกลางต้องกำหนดความกว้างเอง ไม่งั้นจะหดตามเนื้อหา ทำให้วิดีโอเล็กกว่าที่ควร
    และต้องจำกัดความกว้างด้วยความสูงจอด้วย (คิดกลับจากสัดส่วน 16:9)
    ไม่งั้นพอจอเตี้ย กล่องจะถูกบีบให้เตี้ยลงแต่ยังกว้างเท่าเดิม เกิดขอบดำซ้ายขวา */
-.modal > div{position:relative;width:min(1280px,94vw,calc((100vh - 120px) * 16 / 9))}
+.modal > div{position:relative;width:min(1440px,96vw,calc((100vh - 96px) * 16 / 9))}
 .modal .box{
   background:#000;border-radius:18px;overflow:hidden;
   width:100%;aspect-ratio:16/9;
   position:relative;display:grid;place-items:center;color:#fff;text-align:center;padding:0;
 }
 .modal .box > div{padding:24px}      /* เว้นขอบเฉพาะตอนแสดงข้อความ ไม่ใช่ตอนเล่นวิดีโอ */
+
+/* ภาพชัดขึ้นบนจอที่ตั้งขยาย (เช่น Windows 125–150%) และจอความละเอียดสูง
+   YouTube เลือกความละเอียดจากขนาดตัวเล่นเป็นหน่วย CSS ซึ่งเล็กกว่าจุดจริงบนจอ
+   จึงสั่งให้ตัวเล่นใหญ่ขึ้นตามอัตราขยายจอ แล้วค่อยย่อกลับด้วย CSS
+   ผลคือได้ภาพความละเอียดสูงเต็มจำนวนจุดที่จอแสดงได้จริง */
+.modal .box iframe,
+.modal .box video{
+  width:calc(100% * var(--vdpr,1));
+  height:calc(100% * var(--vdpr,1));
+  transform:scale(calc(1 / var(--vdpr,1)));
+  transform-origin:0 0;
+  border:0;display:block;
+}
 .modal .close{position:absolute;top:-46px;right:0;color:#fff;font-size:1.7rem;background:none;
   width:44px;height:44px;border-radius:50%;transition:.2s}
 .modal .close:hover{background:rgba(255,255,255,.16)}
