@@ -870,11 +870,13 @@ body.ed-on .port:hover img{transform:none}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(3,15,45,.9);z-index:1000;display:none;place-items:center;padding:20px}
 .modal.on{display:grid}
-/* กล่องชั้นกลางต้องกำหนดความกว้างเอง ไม่งั้นจะหดตามเนื้อหา ทำให้วิดีโอเล็กกว่าที่ควร */
-.modal > div{position:relative;width:min(1280px,94vw)}
+/* กล่องชั้นกลางต้องกำหนดความกว้างเอง ไม่งั้นจะหดตามเนื้อหา ทำให้วิดีโอเล็กกว่าที่ควร
+   และต้องจำกัดความกว้างด้วยความสูงจอด้วย (คิดกลับจากสัดส่วน 16:9)
+   ไม่งั้นพอจอเตี้ย กล่องจะถูกบีบให้เตี้ยลงแต่ยังกว้างเท่าเดิม เกิดขอบดำซ้ายขวา */
+.modal > div{position:relative;width:min(1280px,94vw,calc((100vh - 120px) * 16 / 9))}
 .modal .box{
   background:#000;border-radius:18px;overflow:hidden;
-  width:100%;aspect-ratio:16/9;max-height:82vh;
+  width:100%;aspect-ratio:16/9;
   position:relative;display:grid;place-items:center;color:#fff;text-align:center;padding:0;
 }
 .modal .box > div{padding:24px}      /* เว้นขอบเฉพาะตอนแสดงข้อความ ไม่ใช่ตอนเล่นวิดีโอ */
