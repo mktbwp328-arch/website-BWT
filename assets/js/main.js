@@ -661,10 +661,12 @@
     const box = m.querySelector(".box");
     const emptyHtml = box ? box.innerHTML : "";
     const btns = document.querySelectorAll("[data-video]");
-    const v = videoEmbed(S.hero && S.hero.videoUrl);
-    const c = S.company;
 
     const open = () => {
+      /* อ่านลิงก์ตอน "กดปุ่ม" ไม่ใช่ตอนเปิดหน้า
+         เพราะเนื้อหาจากฐานข้อมูลมาถึงทีหลัง ถ้าอ่านไว้ก่อนจะยังไม่เห็นลิงก์ */
+      const v = videoEmbed(S.hero && S.hero.videoUrl);
+      const c = S.company;
       if (box) box.innerHTML = v
         ? (v.type === "file"
           ? `<video src="${esc(v.src)}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain"></video>`
