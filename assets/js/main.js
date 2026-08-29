@@ -661,16 +661,23 @@
     const box = m.querySelector(".box");
     const emptyHtml = box ? box.innerHTML : "";
     const btns = document.querySelectorAll("[data-video]");
-
-    // ยังไม่ได้ใส่ลิงก์ — ซ่อนปุ่มไปเลย จะได้ไม่กดแล้วเจอหน้าต่างว่าง
     const v = videoEmbed(S.hero && S.hero.videoUrl);
-    if (!v) { btns.forEach(b => { b.style.display = "none"; }); return; }
-    btns.forEach(b => { b.style.display = ""; });
+    const c = S.company;
 
     const open = () => {
-      if (box) box.innerHTML = v.type === "file"
-        ? `<video src="${esc(v.src)}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain"></video>`
-        : `<iframe src="${esc(v.src)}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="วิดีโอแนะนำบริษัท BW Training"></iframe>`;
+      if (box) box.innerHTML = v
+        ? (v.type === "file"
+          ? `<video src="${esc(v.src)}" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain"></video>`
+          : `<iframe src="${esc(v.src)}" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="วิดีโอแนะนำบริษัท BW Training"></iframe>`)
+        // ยังไม่ได้ใส่ลิงก์วิดีโอ — แสดงข้อความสำหรับผู้เข้าชม ไม่ใช่คำสั่งสำหรับผู้ดูแลเว็บ
+        : `<div style="padding:8px">
+             <h3 style="color:#fff;margin-bottom:10px">วิดีโอแนะนำบริษัท</h3>
+             <p style="color:rgba(255,255,255,.8);margin:0 0 20px">กำลังจัดทำ — ระหว่างนี้ดูผลงานจริงของเราได้ที่หน้าผลงาน หรือทักมาคุยกับทีมงานได้เลย</p>
+             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+               <a class="btn btn-yellow" href="portfolio.html">ดูผลงานของเรา <span class="arw">→</span></a>
+               <a class="btn btn-ghost" href="tel:${esc(c.phones[0].replace(/-/g, ""))}">📞 ${esc(c.phones[0])}</a>
+             </div>
+           </div>`;
       m.classList.add("on");
     };
     const close = () => {

@@ -172,7 +172,7 @@
         <div class="row">${fld("ข้อความปุ่มวิดีโอ", "hero.videoText", h.videoText || "")}${fld("ลิงก์วิดีโอแนะนำ", "hero.videoUrl", h.videoUrl || "")}</div>
         <p class="hint">วางลิงก์วิดีโอที่คัดลอกมาได้เลย รองรับ YouTube (รวม Shorts) · Vimeo · Facebook · ไฟล์ .mp4<br>
           ตัวอย่าง: <code>https://www.youtube.com/watch?v=xxxxxxxxxxx</code> หรือ <code>https://youtu.be/xxxxxxxxxxx</code><br>
-          <b>เว้นว่างไว้ = ซ่อนปุ่ม “ชมวิดีโอแนะนำ” บนหน้าแรก</b></p>
+          เว้นว่างไว้ก็ได้ ปุ่ม “ชมวิดีโอแนะนำ” จะยังอยู่ แต่กดแล้วจะขึ้นข้อความชวนดูผลงานและติดต่อทีมงานแทน</p>
         <div class="row">${fld("ริบบิ้นเหลือง (บน)", "hero.ribbonTop", h.ribbonTop || "")}${fld("ริบบิ้นน้ำเงิน (ล่าง)", "hero.ribbonBottom", h.ribbonBottom || "")}</div>`;
     },
     stats() {
