@@ -868,10 +868,24 @@ body.ed-on .port:hover img{transform:none}
 }
 
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(3,15,45,.82);z-index:1000;display:none;place-items:center;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(3,15,45,.9);z-index:1000;display:none;place-items:center;padding:20px}
 .modal.on{display:grid}
-.modal .box{background:#000;border-radius:18px;overflow:hidden;width:min(900px,100%);aspect-ratio:16/9;position:relative;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}
-.modal .close{position:absolute;top:-44px;right:0;color:#fff;font-size:1.6rem;background:none}
+/* กล่องชั้นกลางต้องกำหนดความกว้างเอง ไม่งั้นจะหดตามเนื้อหา ทำให้วิดีโอเล็กกว่าที่ควร */
+.modal > div{position:relative;width:min(1280px,94vw)}
+.modal .box{
+  background:#000;border-radius:18px;overflow:hidden;
+  width:100%;aspect-ratio:16/9;max-height:82vh;
+  position:relative;display:grid;place-items:center;color:#fff;text-align:center;padding:0;
+}
+.modal .box > div{padding:24px}      /* เว้นขอบเฉพาะตอนแสดงข้อความ ไม่ใช่ตอนเล่นวิดีโอ */
+.modal .close{position:absolute;top:-46px;right:0;color:#fff;font-size:1.7rem;background:none;
+  width:44px;height:44px;border-radius:50%;transition:.2s}
+.modal .close:hover{background:rgba(255,255,255,.16)}
+@media(max-width:760px){
+  .modal{padding:14px}
+  .modal > div{width:100%}
+  .modal .close{top:-42px;font-size:1.5rem}
+}
 
 /* ---------- หน้าต่างครอปรูป (cropper.js) ---------- */
 .cr-mask{position:fixed;inset:0;z-index:100000;background:rgba(3,15,45,.86);display:grid;place-items:center;padding:16px}
