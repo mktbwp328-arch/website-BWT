@@ -887,9 +887,13 @@ body.ed-on .port:hover img{transform:none}
    ผลคือได้ภาพความละเอียดสูงเต็มจำนวนจุดที่จอแสดงได้จริง */
 .modal .box iframe,
 .modal .box video{
+  /* ต้องยึดมุมบนซ้ายของกล่อง ไม่ใช่ปล่อยให้จัดกึ่งกลาง
+     เพราะการย่อคิดจากมุมบนซ้าย ถ้าถูกจัดกึ่งกลางไว้ก่อน ภาพจะเลื่อนไปซ้ายบน
+     แล้วเหลือขอบดำด้านขวาและด้านล่าง */
+  position:absolute;left:0;top:0;
   width:calc(100% * var(--vdpr,1));
   height:calc(100% * var(--vdpr,1));
-  transform:scale(calc(1 / var(--vdpr,1)));
+  transform:scale(var(--vscale,1));
   transform-origin:0 0;
   border:0;display:block;
 }

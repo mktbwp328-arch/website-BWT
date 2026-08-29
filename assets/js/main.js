@@ -681,7 +681,9 @@
              </div>
            </div>`;
       // บอกขนาดจุดจริงของจอให้ CSS ใช้ขยายตัวเล่นก่อนย่อกลับ ภาพจะได้ไม่เบลอ
-      m.style.setProperty("--vdpr", String(Math.min(Math.max(window.devicePixelRatio || 1, 1), 2)));
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+      m.style.setProperty("--vdpr", String(dpr));
+      m.style.setProperty("--vscale", String(1 / dpr));   // คำนวณด้วย JS เพื่อความแน่นอนกับทุกเบราว์เซอร์
       m.classList.add("on");
     };
     const close = () => {
