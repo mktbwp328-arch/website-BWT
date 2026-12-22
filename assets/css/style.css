@@ -929,6 +929,7 @@ body.ed-on .port:hover img{transform:none}
   transform-origin:0 0;
   border:0;display:block;
 }
+.modal.no-scale .box iframe,.modal.no-scale .box video{transform:none}
 .modal .close{position:absolute;top:-46px;right:0;color:#fff;font-size:1.7rem;background:none;
   width:44px;height:44px;border-radius:50%;transition:.2s}
 .modal .close:hover{background:rgba(255,255,255,.16)}

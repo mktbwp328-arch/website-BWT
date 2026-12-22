@@ -664,6 +664,26 @@
     const emptyHtml = box ? box.innerHTML : "";
     const btns = document.querySelectorAll("[data-video]");
 
+    /* จัดตัวเล่นให้ลงพิกเซลเต็มเสมอ
+       YouTube วางเงาบนกับเงาล่างไว้คนละครึ่งของตัวเล่น ถ้าความสูงเป็นเลขคี่หรือตำแหน่งมีเศษ
+       รอยต่อจะตกกลางพิกเซล เห็นเป็นเส้นบางๆ พาดกลางวิดีโอ
+       ใช้ความสูงที่หาร 8 ลงตัว เพื่อให้ยังลงตัวแม้จอตั้งขยาย 125% / 150% / 175% */
+    const wrap = box && box.parentElement;
+    const snap = () => {
+      if (!wrap || !m.classList.contains("on")) return;
+      wrap.style.cssText = ""; box.style.cssText = "";
+      if (!box.querySelector("iframe,video")) return;   // หน้าข้อความ ใช้ขนาดตาม CSS ปกติ
+      const h = Math.floor(wrap.getBoundingClientRect().width * 9 / 16 / 8) * 8;
+      if (h < 80) return;
+      wrap.style.width = Math.round(h * 16 / 9) + "px";
+      box.style.aspectRatio = "auto";
+      box.style.height = h + "px";
+      const b = box.getBoundingClientRect();
+      wrap.style.left = (Math.round(b.left) - b.left) + "px";
+      wrap.style.top = (Math.round(b.top) - b.top) + "px";
+    };
+    addEventListener("resize", snap);
+
     const open = () => {
       /* อ่านลิงก์ตอน "กดปุ่ม" ไม่ใช่ตอนเปิดหน้า
          เพราะเนื้อหาจากฐานข้อมูลมาถึงทีหลัง ถ้าอ่านไว้ก่อนจะยังไม่เห็นลิงก์ */
@@ -686,7 +706,9 @@
       const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
       m.style.setProperty("--vdpr", String(dpr));
       m.style.setProperty("--vscale", String(1 / dpr));   // คำนวณด้วย JS เพื่อความแน่นอนกับทุกเบราว์เซอร์
+      m.classList.toggle("no-scale", dpr === 1);          // จอปกติไม่ต้องย่อขยาย ภาพจึงไม่ผ่านการคำนวณซ้ำ
       m.classList.add("on");
+      snap();
     };
     const close = () => {
       m.classList.remove("on");
