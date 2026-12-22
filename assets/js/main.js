@@ -679,8 +679,9 @@
       box.style.aspectRatio = "auto";
       box.style.height = h + "px";
       const b = box.getBoundingClientRect();
-      wrap.style.left = (Math.round(b.left) - b.left) + "px";
-      wrap.style.top = (Math.round(b.top) - b.top) + "px";
+      const d = window.devicePixelRatio || 1;   // คิดเป็นพิกเซลจริงของจอ (จอขยาย 125% = 1.25)
+      wrap.style.left = (Math.round(b.left * d) / d - b.left) + "px";
+      wrap.style.top = (Math.round(b.top * d) / d - b.top) + "px";
     };
     addEventListener("resize", snap);
 
@@ -702,11 +703,6 @@
                <a class="btn btn-ghost" href="tel:${esc(c.phones[0].replace(/-/g, ""))}">📞 ${esc(c.phones[0])}</a>
              </div>
            </div>`;
-      // บอกขนาดจุดจริงของจอให้ CSS ใช้ขยายตัวเล่นก่อนย่อกลับ ภาพจะได้ไม่เบลอ
-      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
-      m.style.setProperty("--vdpr", String(dpr));
-      m.style.setProperty("--vscale", String(1 / dpr));   // คำนวณด้วย JS เพื่อความแน่นอนกับทุกเบราว์เซอร์
-      m.classList.toggle("no-scale", dpr === 1);          // จอปกติไม่ต้องย่อขยาย ภาพจึงไม่ผ่านการคำนวณซ้ำ
       m.classList.add("on");
       snap();
     };

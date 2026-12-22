@@ -913,23 +913,12 @@ body.ed-on .port:hover img{transform:none}
 }
 .modal .box > div{padding:24px}      /* เว้นขอบเฉพาะตอนแสดงข้อความ ไม่ใช่ตอนเล่นวิดีโอ */
 
-/* ภาพชัดขึ้นบนจอที่ตั้งขยาย (เช่น Windows 125–150%) และจอความละเอียดสูง
-   YouTube เลือกความละเอียดจากขนาดตัวเล่นเป็นหน่วย CSS ซึ่งเล็กกว่าจุดจริงบนจอ
-   จึงสั่งให้ตัวเล่นใหญ่ขึ้นตามอัตราขยายจอ แล้วค่อยย่อกลับด้วย CSS
-   ผลคือได้ภาพความละเอียดสูงเต็มจำนวนจุดที่จอแสดงได้จริง */
+/* ห้ามใช้ transform:scale กับตัวเล่น — บนจอที่ตั้งขยาย 125% จะเกิดเส้นบางๆ พาดกลางวิดีโอ
+   (รอยต่อเงาของ YouTube) ขนาดและตำแหน่งที่ลงพิกเซลเต็มคำนวณใน main.js ฟังก์ชัน snap */
 .modal .box iframe,
 .modal .box video{
-  /* ต้องยึดมุมบนซ้ายของกล่อง ไม่ใช่ปล่อยให้จัดกึ่งกลาง
-     เพราะการย่อคิดจากมุมบนซ้าย ถ้าถูกจัดกึ่งกลางไว้ก่อน ภาพจะเลื่อนไปซ้ายบน
-     แล้วเหลือขอบดำด้านขวาและด้านล่าง */
-  position:absolute;left:0;top:0;
-  width:calc(100% * var(--vdpr,1));
-  height:calc(100% * var(--vdpr,1));
-  transform:scale(var(--vscale,1));
-  transform-origin:0 0;
-  border:0;display:block;
+  position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block;
 }
-.modal.no-scale .box iframe,.modal.no-scale .box video{transform:none}
 .modal .close{position:absolute;top:-46px;right:0;color:#fff;font-size:1.7rem;background:none;
   width:44px;height:44px;border-radius:50%;transition:.2s}
 .modal .close:hover{background:rgba(255,255,255,.16)}
