@@ -346,7 +346,9 @@
     heroText() {
       const h = S.hero, q = id => document.getElementById(id);
       // รูปพื้นหลังปกหน้าแรก (อ่านจากข้อมูล เพื่อให้รูปที่เปลี่ยนไว้ยังอยู่หลังรีเฟรช)
-      if (q("heroCover") && h.coverImg) q("heroCover").style.backgroundImage = `url('${h.coverImg}')`;
+      // ฐานข้อมูลยังเก็บชื่อรูปปกเดิมไว้ ให้ใช้รูปปกใหม่แทน (เลือกรูปเดิมจากหลังบ้านได้ เพราะมี ?v=2 ต่อท้าย)
+      const cover = h.coverImg === "assets/img/hero-outing.jpg" ? "assets/img/hero-group.jpg" : h.coverImg;
+      if (q("heroCover") && cover) q("heroCover").style.backgroundImage = `url('${cover}')`;
       if (q("hL1")) {
         q("hL1").textContent = h.l1; q("hL1").dataset.edit = "hero.l1";
         q("hL2").textContent = h.l2; q("hL2").dataset.edit = "hero.l2";

@@ -83,7 +83,8 @@
   ];
 
   const PRESET_IMAGES = [
-    ["assets/img/hero-outing.jpg", "🖼 Outing ทะเล"],
+    ["assets/img/hero-group.jpg", "🫶 ภาพหมู่ในสวน (ปกหน้าแรก)"],
+    ["assets/img/hero-outing.jpg?v=2", "🖼 Outing ทะเล"],
     ["assets/img/svc-outing.jpg", "🏝️ บริการ Outing"],
     ["assets/img/svc-seminar.jpg", "🎤 กิจกรรมสัมมนา"],
     ["assets/img/svc-team.jpg", "🤝 Team Building"],

@@ -31,7 +31,7 @@ window.BWT_DEFAULT = {
   },
 
   hero: {
-    coverImg: "assets/img/hero-outing.jpg",   /* รูปพื้นหลังปกหน้าแรก — เปลี่ยนได้จากโหมดแก้ไขหน้าเว็บ */
+    coverImg: "assets/img/hero-group.jpg",   /* รูปพื้นหลังปกหน้าแรก — เปลี่ยนได้จากโหมดแก้ไขหน้าเว็บ */
     l1: "BEYOND LIMITS",
     l2: "BUILDING",
     l3: "TOGETHER",
