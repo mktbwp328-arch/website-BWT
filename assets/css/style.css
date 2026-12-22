@@ -433,7 +433,16 @@ section{padding:78px 0}
 @media (max-width: 900px) {
   .hero-bwt {
     min-height: auto;
-    padding: 40px 0;
+    padding: 0;
+    flex-direction: column;   /* เรียงบนลงล่าง: ข้อความ > ป้าย > แถบสถิติ (ไม่ให้ล้นขอบจอ) */
+    align-items: stretch;
+  }
+  .hero-bwt .hero-container {
+    width: 100%;
+    padding: 40px 20px 0;
+  }
+  .hero-statbar-bottom {
+    position: relative;
   }
   .hero-overlay-gradient {
     background: rgba(255, 255, 255, 0.88);
@@ -445,12 +454,15 @@ section{padding:78px 0}
     position: relative;
     right: 0;
     bottom: 0;
-    margin-top: 30px;
+    margin: 30px 0 32px;
     align-items: flex-start;
   }
   .ribbon-tag {
     transform: none;
     border-radius: 0 999px 999px 0;
+    margin-right: 0;
+    padding: 9px 26px 9px 20px;
+    max-width: calc(100% - 20px);
   }
   .ribbon-tag span {
     transform: none;
