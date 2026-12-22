@@ -222,6 +222,26 @@ section{padding:78px 0}
   display: block;
 }
 
+/* หัวข้อใหญ่วาดเป็นเส้นเวกเตอร์ (SVG) ขอบจึงเรียบแม้เครื่องที่ปิด font smoothing
+   ตัวหนังสือจริงยังอยู่ใน .ht-text สำหรับ Google และโปรแกรมอ่านหน้าจอ — ถ้าเปลี่ยนคำ ต้องสร้าง SVG ใหม่ด้วย */
+.hero-title-main .ht-word {
+  display: inline-block;
+  height: 0.95em;
+  vertical-align: top;
+  overflow: visible;
+  fill: currentColor;
+  shape-rendering: geometricPrecision;
+}
+
+.hero-title-main .ht-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .hero-title-main .l-blue {
   color: #0645C5;
 }
