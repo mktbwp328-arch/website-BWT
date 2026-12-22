@@ -242,7 +242,7 @@ window.BWT_DEFAULT = {
   },
 
   seo: {
-    siteUrl: "https://www.bwtraining.co.th",
+    siteUrl: "https://bwtraining.vercel.app",
     defaultDesc: "บริษัท บีดับบลิว เทรนนิ่ง จำกัด รับจัด Outing สัมมนา Team Building ท่องเที่ยว Workshop Night Party และ CSR ครบวงจรทั่วประเทศ ขอใบเสนอราคาฟรีภายใน 24 ชม.",
     keywords: "รับจัด outing, ทีมบิวดิ้ง, team building, จัดสัมมนา, บริษัทจัดกิจกรรม, night party, กิจกรรม CSR, workshop องค์กร, บางบ่อ, สมุทรปราการ"
   }

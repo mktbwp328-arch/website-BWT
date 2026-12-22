@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 
 # AI / Answer engines (AEO) — อนุญาตให้เก็บข้อมูลเพื่อตอบคำถามผู้ใช้
 User-agent: GPTBot
@@ -16,4 +15,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://www.bwtraining.co.th/sitemap.xml
+Sitemap: https://bwtraining.vercel.app/sitemap.xml

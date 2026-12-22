@@ -16,7 +16,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, no-cache, must-revalidate" }]
     },
     {
-      "source": "/admin.html",
+      "source": "/admin",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]

@@ -113,13 +113,15 @@ FormSubmit ต้องยืนยันอีเมลปลายทางห
 
 ติดตั้งไว้แล้ว: title / description / canonical / Open Graph, Schema.org JSON-LD, sitemap.xml, robots.txt
 
+โดเมนที่ใช้ใน canonical, og:url, JSON-LD, sitemap.xml และ robots.txt คือ `https://bwtraining.vercel.app`
+ถ้าผูกโดเมนของบริษัทกับ Vercel ภายหลัง ต้องแทนที่ค่านี้ในทุกไฟล์
+
+แท็บ “SEO” ในหลังบ้านบันทึกค่าได้ แต่หน้าเว็บยังไม่ได้นำค่าไปใช้ ถ้าจะแก้ title / description ให้แก้ในไฟล์ HTML
+
 ยังต้องทำ:
 
-1. canonical, og:url, sitemap.xml และ robots.txt ยังชี้ไปที่ `https://www.bwtraining.co.th`
-   ให้ผูกโดเมนนี้กับ Vercel หรือแก้เป็นโดเมนที่ใช้จริง
-2. ตรวจว่าคะแนนรีวิว (`aggregateRating`) ใน `index.html` ตรงกับรีวิวจริง
-3. ยืนยันเว็บไซต์ใน Google Search Console แล้วส่ง sitemap.xml
-4. สร้าง Google Business Profile ของบริษัท
+1. ยืนยันเว็บไซต์ใน Google Search Console แล้วส่ง sitemap.xml
+2. สร้าง Google Business Profile ของบริษัท
 
 ## QR Code LINE
 
